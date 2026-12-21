@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaycynthia Fashion Enterprise | Order Your Outfit</title>
+<meta name="claude:search" content="One-page fashion order form for Jaycynthia Fashion Enterprise. Customers pick an outfit such as Senator Wear, Agbada or Gown, enter measurements, see an estimated naira total, and send the order on WhatsApp. Green and white tailoring-shop look. Also known as a tailor order form.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+/* ===== Brand tokens: change these to re-theme the whole site ===== */
+:root{
+  --forest:#075B40; --dark:#03452F; --fresh:#15965F; --soft:#EAF6EF; --white:#FFFFFF;
+  --ink:#15211b; --muted:#5b6b62; --line:#cfe5d7; --error:#b3261e;
+  --serif:'Playfair Display',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--ink);background:var(--soft);line-height:1.6;font-size:16px}
+:focus-visible{outline:3px solid var(--fresh);outline-offset:2px}
+
+/* ===== Header & hero ===== */
+header.top{background:var(--dark);color:var(--white);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--serif);font-size:1.15rem;font-weight:700}
+.tagline{font-size:.85rem;letter-spacing:.08em;color:#bfe6d0}
+.hero{background:linear-gradient(160deg,var(--forest),var(--dark));color:var(--white);padding:72px 24px 110px;position:relative;overflow:hidden}
+.hero-inner{max-width:900px;margin:0 auto}
+.hero h1{font-family:var(--serif);font-size:clamp(2.4rem,7vw,4.6rem);line-height:1.08;max-width:12ch;font-weight:700}
+.hero p{margin-top:20px;font-size:1.15rem;max-width:44ch;color:#d6efe1}
+.hero .cta{display:inline-block;margin-top:32px;background:var(--white);color:var(--forest);padding:14px 30px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.hero .cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+/* The "stitch": a dashed seam that runs under the hero, the signature motif of the page */
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:44px;border-top:3px dashed rgba(255,255,255,.45)}
+
+/* ===== Form layout ===== */
+main{max-width:860px;margin:-60px auto 0;padding:0 16px 140px;position:relative;z-index:2}
+section.card{background:var(--white);border-radius:24px;padding:28px;margin-bottom:22px;box-shadow:0 8px 30px rgba(3,69,47,.10)}
+section.card h2{font-family:var(--serif);color:var(--forest);font-size:1.45rem;display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.num{flex:none;width:38px;height:38px;border-radius:50%;background:var(--forest);color:var(--white);display:grid;place-items:center;font-family:var(--sans);font-size:1rem;font-weight:700}
+.hint{color:var(--muted);font-size:.92rem;margin-bottom:18px;margin-left:52px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.full{grid-column:1/-1}
+label{display:block;font-weight:500;font-size:.93rem;margin-bottom:6px}
+label .req{color:var(--fresh)}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--white);border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;transition:border-color .2s,box-shadow .2s}
+input:hover,select:hover,textarea:hover{border-color:var(--fresh)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--fresh);box-shadow:0 0 0 4px rgba(21,150,95,.18)}
+textarea{min-height:110px;resize:vertical}
+.invalid{border-color:var(--error)!important;box-shadow:0 0 0 4px rgba(179,38,30,.12)!important}
+.err{color:var(--error);font-size:.85rem;margin-top:5px;display:none}
+.field.has-error .err{display:block}
+
+/* Upload + preview */
+.upload{border:2px dashed var(--fresh);border-radius:16px;padding:20px;text-align:center;background:var(--soft);cursor:pointer;transition:background .2s}
+.upload:hover{background:#dff0e6}
+.upload input{display:none}
+#preview{display:none;margin-top:14px;text-align:center}
+#preview img{max-width:100%;max-height:260px;border-radius:14px;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+#preview button{margin-top:10px;background:none;border:none;color:var(--error);font:inherit;font-weight:500;cursor:pointer;text-decoration:underline}
+.notice{margin-top:12px;background:#fff8e1;border-left:4px solid #e0a800;padding:12px 14px;border-radius:10px;font-size:.9rem}
+
+/* Quantity stepper */
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--white);font-size:1.3rem;color:var(--forest);cursor:pointer;transition:background .2s,color .2s}
+.qty button:hover{background:var(--forest);color:var(--white)}
+.qty input{text-align:center;max-width:90px}
+
+/* ===== Sticky total + order button ===== */
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--white);box-shadow:0 -6px 24px rgba(3,69,47,.18);padding:12px 16px;z-index:10}
+.bar-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.total small{display:block;color:var(--muted);font-size:.78rem}
+.total strong{font-family:var(--serif);font-size:1.6rem;color:var(--forest)}
+.wa{flex:1;min-width:220px;max-width:380px;background:var(--fresh);color:var(--white);border:none;border-radius:999px;padding:16px 24px;font:inherit;font-weight:700;font-size:1.02rem;letter-spacing:.04em;cursor:pointer;box-shadow:0 6px 18px rgba(21,150,95,.4);transition:transform .2s,background .2s}
+.wa:hover{background:var(--forest);transform:translateY(-2px)}
+.wa:active{transform:translateY(0)}
+.disclaimer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:6px}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:0 16px 24px}
+
+@media(max-width:600px){
+  .grid{grid-template-columns:1fr}
+  section.card{padding:22px 18px}
+  .hint{margin-left:0}
+  .hero{padding:52px 20px 96px}
+  .bar-inner{justify-content:center}
+  .wa{max-width:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <span class="brand">Jaycynthia Fashion Enterprise</span>
+  <span class="tagline">Elegance • Creativity • Excellence</span>
+</header>
+
+<div class="hero">
+  <div class="hero-inner">
+    <h1>Designed to Make You Unforgettable.</h1>
+    <p>Every stitch tells a story. Let us bring your dream outfit to life.</p>
+    <a class="cta" href="#order">Start your order</a>
+  </div>
+</div>
+
+<main id="order">
+<form id="orderForm" novalidate>
+
+  <!-- 1. CUSTOMER INFORMATION -->
+  <section class="card">
+    <h2><span class="num">1</span>Your details</h2>
+    <p class="hint">So we know who the outfit is for and where to send it.</p>
+    <div class="grid">
+      <div class="field full"><label for="name">Full name <span class="req">*</span></label>
+        <input id="name" type="text" autocomplete="name" placeholder="e.g. Adaeze Okafor"><div class="err">Enter your full name.</div></div>
+      <div class="field"><label for="phone">Phone number <span class="req">*</span></label>
+        <input id="phone" type="tel" autocomplete="tel" placeholder="e.g. 08012345678"><div class="err">Enter a valid phone number.</div></div>
+      <div class="field"><label for="address">Delivery address <span class="req">*</span></label>
+        <input id="address" type="text" autocomplete="street-address" placeholder="House number, street, town, state"><div class="err">Enter your delivery address.</div></div>
+    </div>
+  </section>
+
+  <!-- 2. OUTFIT DETAILS -->
+  <section class="card">
+    <h2><span class="num">2</span>Your outfit</h2>
+    <p class="hint">Choose the outfit and tell us how you want it to look.</p>
+    <div class="grid">
+      <div class="field"><label for="outfit">Outfit <span class="req">*</span></label>
+        <select id="outfit"></select><div class="err">Choose an outfit.</div></div>
+      <div class="field"><label for="qty">Quantity <span class="req">*</span></label>
+        <div class="qty">
+          <button type="button" id="minus" aria-label="Decrease quantity">−</button>
+          <input id="qty" type="number" min="1" max="50" value="1" inputmode="numeric">
+          <button type="button" id="plus" aria-label="Increase quantity">+</button>
+        </div><div class="err">Quantity must be 1 or more.</div></div>
+      <div class="field full"><label for="design">Design, fabric, colour and style</label>
+        <textarea id="design" placeholder="e.g. Royal blue lace, round neck, full-length sleeves, gold embroidery on the chest."></textarea></div>
+      <div class="field full"><label>Inspiration photo (optional)</label>
+        <label class="upload" for="photo"><strong>Tap to upload a photo</strong><br><span class="hint" style="margin:0">JPG or PNG, up to 5 MB</span>
+          <input id="photo" type="file" accept="image/*"></label>
+        <div id="preview"><img id="previewImg" alt="Preview of your inspiration photo"><br><button type="button" id="removePhoto">Remove photo</button></div>
+        <div class="notice"><strong>Please note:</strong> this prototype cannot send images through WhatsApp automatically. After the chat opens, tap the attach (paper-clip) icon and send your photo manually.</div>
+        <div class="err" id="photoErr"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MEASUREMENTS (fields are generated from the MEASUREMENTS config in the script) -->
+  <section class="card">
+    <h2><span class="num">3</span>Your measurements</h2>
+    <p class="hint">All in inches. Measure over light clothing and keep the tape snug, not tight.</p>
+    <div class="grid" id="measureGrid"></div>
+  </section>
+
+  <!-- 4. DELIVERY & INSTRUCTIONS -->
+  <section class="card">
+    <h2><span class="num">4</span>Delivery and special requests</h2>
+    <p class="hint">Tell us when you need it and anything else we should know.</p>
+    <div class="grid">
+      <div class="field"><label for="date">Preferred delivery date <span class="req">*</span></label>
+        <input id="date" type="date"><div class="err">Choose a date from today onwards.</div></div>
+      <div class="field full"><label for="notes">Additional instructions</label>
+        <textarea id="notes" placeholder="Anything else, such as lining, buttons, or an event date."></textarea></div>
+    </div>
+  </section>
+
+  <p class="disclaimer">The total shown is an estimate. We confirm the final price on WhatsApp.</p>
+</form>
+</main>
+
+<footer>© <span id="year"></span> Jaycynthia Fashion Enterprise</footer>
+
+<!-- 5. TOTAL + ORDER -->
+<div class="bar">
+  <div class="bar-inner">
+    <div class="total"><small>Estimated total</small><strong id="total">₦0</strong></div>
+    <button type="button" class="wa" id="orderBtn">ORDER ON WHATSAPP</button>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   CONFIGURATION: edit this section to customise the business.
+   (Later, these values can be loaded per designer in a multi-designer platform.)
+   ===================================================================== */
+const CONFIG = {
+  businessName: "Jaycynthia Fashion Enterprise",
+  whatsappNumber: "2348109005495"           // international format, no "+"
+};
+
+// Outfit prices in Naira (per piece). Change or add outfits here.
+const OUTFITS = {
+  "Senator Wear":   25000,
+  "Agbada":         45000,
+  "Native Wear":    20000,
+  "Corporate Wear": 22000,
+  "Gown":           35000
+};
+
+// Measurement fields. "base" appears for every outfit.
+// "extra" adds fields for a specific outfit (leave empty or add more).
+const MEASUREMENTS = {
+  base: [
+    { id: "chest",    label: "Chest",    required: true },
+    { id: "waist",    label: "Waist",    required: true },
+    { id: "hip",      label: "Hip",      required: true },
+    { id: "shoulder", label: "Shoulder", required: true }
+  ],
+  extra: {
+    "Senator Wear":   [{ id: "trouserLength", label: "Trouser length" }],
+    "Agbada":         [{ id: "sleeve", label: "Sleeve length" }, { id: "length", label: "Robe length" }],
+    "Corporate Wear": [{ id: "sleeve", label: "Sleeve length" }],
+    "Gown":           [{ id: "gownLength", label: "Gown length" }, { id: "bust", label: "Bust" }]
+  }
+};
+
+/* ===================== Helpers ===================== */
+const $ = id => document.getElementById(id);
+const naira = n => "₦" + n.toLocaleString("en-NG");
+let photoFile = null;
+
+/* ===================== Build the outfit dropdown ===================== */
+(function buildOutfits(){
+  const sel = $("outfit");
+  sel.innerHTML = '<option value="">Select an outfit</option>' +
+    Object.entries(OUTFITS).map(([name, price]) =>
+      `<option value="${name}">${name} (${naira(price)})</option>`).join("");
+})();
+
+/* ===================== Measurement fields ===================== */
+function renderMeasurements(){
+  const outfit = $("outfit").value;
+  // Keep anything the customer already typed when the fields re-render
+  const saved = {};
+  document.querySelectorAll("#measureGrid input").forEach(i => saved[i.id] = i.value);
+
+  const fields = [...MEASUREMENTS.base, ...(MEASUREMENTS.extra[outfit] || [])];
+  let html = fields.map(f => `
+    <div class="field"><label for="m_${f.id}">${f.label} (inches)${f.required ? ' <span class="req">*</span>' : ''}</label>
+      <input id="m_${f.id}" data-label="${f.label}" data-required="${!!f.required}" type="number" min="1" max="120" step="0.5" inputmode="decimal" placeholder="e.g. 38">
+      <div class="err">Enter a number in inches.</div></div>`).join("");
+  html += `<div class="field full"><label for="m_other">Other measurements</label>
+    <input id="m_other" data-label="Other" type="text" placeholder="e.g. Neck 15, Arm hole 18, Thigh 24"></div>`;
+  $("measureGrid").innerHTML = html;
+  Object.keys(saved).forEach(id => { if ($(id)) $(id).value = saved[id]; });
+}
+
+/* ===================== Price calculation ===================== */
+function updateTotal(){
+  const price = OUTFITS[$("outfit").value] || 0;
+  const qty = Math.max(0, parseInt($("qty").value, 10) || 0);
+  $("total").textContent = naira(price * qty);
+}
+
+/* ===================== Quantity + outfit events ===================== */
+$("outfit").addEventListener("change", () => { renderMeasurements(); updateTotal(); });
+$("qty").addEventListener("input", updateTotal);
+$("minus").addEventListener("click", () => { $("qty").value = Math.max(1, (parseInt($("qty").value,10)||1) - 1); updateTotal(); });
+$("plus").addEventListener("click",  () => { $("qty").value = Math.min(50, (parseInt($("qty").value,10)||0) + 1); updateTotal(); });
+
+/* ===================== Image upload preview ===================== */
+$("photo").addEventListener("change", e => {
+  const file = e.target.files[0];
+  $("photoErr").style.display = "none";
+  if (!file) return;
+  if (!file.type.startsWith("image/") || file.size > 5 * 1024 * 1024) {
+    $("photoErr").textContent = "Please choose an image (JPG or PNG) under 5 MB.";
+    $("photoErr").style.display = "block";
+    e.target.value = "";
+    return;
+  }
+  photoFile = file;
+  const reader = new FileReader();
+  reader.onload = ev => { $("previewImg").src = ev.target.result; $("preview").style.display = "block"; };
+  reader.readAsDataURL(file);
+});
+$("removePhoto").addEventListener("click", () => {
+  photoFile = null; $("photo").value = ""; $("previewImg").src = ""; $("preview").style.display = "none";
+});
+
+/* ===================== Dates: no past dates ===================== */
+(function setMinDate(){
+  const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+  $("date").min = d.toISOString().split("T")[0];
+  $("year").textContent = new Date().getFullYear();
+})();
+
+/* ===================== Validation ===================== */
+function setError(el, bad){
+  el.classList.toggle("invalid", bad);
+  const wrap = el.closest(".field");
+  if (wrap) wrap.classList.toggle("has-error", bad);
+  return bad;
+}
+function validate(){
+  let firstBad = null;
+  const check = (el, bad) => { if (setError(el, bad) && !firstBad) firstBad = el; };
+
+  check($("name"), $("name").value.trim().length < 2);
+  const digits = $("phone").value.replace(/\D/g, "");
+  check($("phone"), digits.length < 10 || digits.length > 15);
+  check($("address"), $("address").value.trim().length < 5);
+  check($("outfit"), !$("outfit").value);
+  check($("qty"), !(parseInt($("qty").value, 10) >= 1));
+  document.querySelectorAll('#measureGrid input[data-required="true"]').forEach(i => check(i, !(parseFloat(i.value) > 0)));
+  check($("date"), !$("date").value || $("date").value < $("date").min);
+
+  if (firstBad) { firstBad.scrollIntoView({ behavior: "smooth", block: "center" }); firstBad.focus({ preventScroll: true }); }
+  return !firstBad;
+}
+// Clear a field's error as soon as the customer edits it
+document.addEventListener("input", e => { if (e.target.classList && e.target.classList.contains("invalid")) setError(e.target, false); });
+document.addEventListener("change", e => { if (e.target.classList && e.target.classList.contains("invalid")) setError(e.target, false); });
+
+/* ===================== Build the WhatsApp message ===================== */
+function buildMessage(){
+  const outfit = $("outfit").value, qty = parseInt($("qty").value, 10);
+  const total = OUTFITS[outfit] * qty;
+  const niceDate = new Date($("date").value + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+
+  const lines = [];
+  lines.push(`*NEW ORDER: ${CONFIG.businessName}*`, "");
+  lines.push("*CUSTOMER*", `Name: ${$("name").value.trim()}`, `Phone: ${$("phone").value.trim()}`, `Address: ${$("address").value.trim()}`, "");
+  lines.push("*OUTFIT*", `Outfit: ${outfit}`, `Quantity: ${qty}`, `Unit price: ${naira(OUTFITS[outfit])}`, `Estimated total: ${naira(total)}`);
+  lines.push(`Design details: ${$("design").value.trim() || "Not specified"}`);
+  lines.push(`Reference photo: ${photoFile ? "Yes, I will attach it in this chat" : "None"}`, "");
+
+  lines.push("*MEASUREMENTS (inches)*");
+  document.querySelectorAll("#measureGrid input").forEach(i => {
+    if (i.value.trim()) lines.push(`${i.dataset.label}: ${i.value.trim()}${i.type === "number" ? '"' : ""}`);
+  });
+  lines.push("");
+  lines.push("*DELIVERY*", `Preferred date: ${niceDate}`, `Special requests: ${$("notes").value.trim() || "None"}`);
+  return lines.join("\n");
+}
+
+/* ===================== Send to WhatsApp ===================== */
+$("orderBtn").addEventListener("click", () => {
+  if (!validate()) return;
+  const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(buildMessage())}`;
+  // Open in a new tab; if the browser blocks the pop-up, fall back to the same tab.
+  const w = window.open(url, "_blank", "noopener");
+  if (!w) window.location.href = url;
+  if (photoFile) setTimeout(() => alert("WhatsApp is opening. Remember to attach your inspiration photo in the chat."), 400);
+});
+
+/* ===================== Init ===================== */
+renderMeasurements();
+updateTotal();
+</script>
+</body>
+</html>
